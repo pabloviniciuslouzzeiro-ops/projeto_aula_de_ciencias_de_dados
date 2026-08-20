@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola do Futuro - Gestão de Dados</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <h1>Escola do Futuro</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="nav-btn" data-tab="alunos">Alunos</button>
+                <button class="nav-btn" data-tab="projetos">Projetos</button>
+                <button class="nav-btn" data-tab="notas">Notas</button>
+                <button class="nav-btn" data-tab="frequencia">Frequência</button>
+            </nav>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="tab-content active">
+            <h2>Dashboard - Ciência de Dados</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍🎓</div>
+                    <div class="stat-info">
+                        <h3 id="total-alunos">0</h3>
+                        <p>Total de Alunos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📁</div>
+                    <div class="stat-info">
+                        <h3 id="total-projetos">0</h3>
+                        <p>Projetos Ativos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-info">
+                        <h3 id="media-notas">0</h3>
+                        <p>Média de Notas</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3 id="frequencia-media">0%</h3>
+                        <p>Frequência Média</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Projetos por Status</h3>
+                    <div id="projetos-status-chart"></div>
+                </div>
+                <div class="chart-card">
+                    <h3>Alunos por Semestre</h3>
+                    <div id="alunos-semestre-chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alunos -->
+        <section id="alunos" class="tab-content">
+            <h2>Gestão de Alunos</h2>
+            <button class="btn-primary" onclick="showModal('aluno-modal')">+ Novo Aluno</button>
+            
+            <div class="search-bar">
+                <input type="text" id="search-aluno" placeholder="Buscar aluno..." onkeyup="searchAlunos()">
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Matrícula</th>
+                            <th>Semestre</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alunos-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Projetos -->
+        <section id="projetos" class="tab-content">
+            <h2>Gestão de Projetos</h2>
+            <button class="btn-primary" onclick="showModal('projeto-modal')">+ Novo Projeto</button>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Aluno</th>
+                            <th>Status</th>
+                            <th>Data Início</th>
+                            <th>Data Fim</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projetos-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Notas -->
+        <section id="notas" class="tab-content">
+            <h2>Gestão de Notas</h2>
+            <button class="btn-primary" onclick="showModal('nota-modal')">+ Registrar Nota</button>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Aluno</th>
+                            <th>Disciplina</th>
+                            <th>Nota</th>
+                            <th>Semestre</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="notas-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Frequência -->
+        <section id="frequencia" class="tab-content">
+            <h2>Controle de Frequência</h2>
+            <button class="btn-primary" onclick="showModal('frequencia-modal')">+ Registrar Frequência</button>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Aluno</th>
+                            <th>Data</th>
+                            <th>Presença</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="frequencia-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modais -->
+    <div id="aluno-modal" class="modal">
+        <div class="modal-content">
+            <h3>Novo Aluno</h3>
+            <form id="aluno-form">
+                <input type="text" name="nome" placeholder="Nome completo" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="matricula" placeholder="Matrícula" required>
+                <input type="number" name="semestre" placeholder="Semestre" min="1" max="10" required>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Salvar</button>
+                    <button type="button" class="btn-secondary" onclick="hideModal('aluno-modal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="projeto-modal" class="modal">
+        <div class="modal-content">
+            <h3>Novo Projeto</h3>
+            <form id="projeto-form">
+                <input type="text" name="titulo" placeholder="Título do projeto" required>
+                <textarea name="descricao" placeholder="Descrição do projeto" rows="3"></textarea>
+                <select name="aluno_id" required>
+                    <option value="">Selecione o aluno</option>
+                </select>
+                <select name="status">
+                    <option value="Em andamento">Em andamento</option>
+                    <option value="Concluído">Concluído</option>
+                    <option value="Pausado">Pausado</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+                <input type="date" name="data_inicio" required>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Salvar</button>
+                    <button type="button" class="btn-secondary" onclick="hideModal('projeto-modal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="nota-modal" class="modal">
+        <div class="modal-content">
+            <h3>Registrar Nota</h3>
+            <form id="nota-form">
+                <select name="aluno_id" required>
+                    <option value="">Selecione o aluno</option>
+                </select>
+                <input type="text" name="disciplina" placeholder="Disciplina" required>
+                <input type="number" name="nota" placeholder="Nota (0-10)" min="0" max="10" step="0.1" required>
+                <input type="number" name="semestre" placeholder="Semestre" min="1" max="10" required>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Salvar</button>
+                    <button type="button" class="btn-secondary" onclick="hideModal('nota-modal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="frequencia-modal" class="modal">
+        <div class="modal-content">
+            <h3>Registrar Frequência</h3>
+            <form id="frequencia-form">
+                <select name="aluno_id" required>
+                    <option value="">Selecione o aluno</option>
+                </select>
+                <input type="date" name="data" required>
+                <select name="presente">
+                    <option value="true">Presente</option>
+                    <option value="false">Ausente</option>
+                </select>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Salvar</button>
+                    <button type="button" class="btn-secondary" onclick="hideModal('frequencia-modal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
